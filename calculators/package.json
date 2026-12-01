@@ -1,0 +1,25 @@
+{
+  "name": "@tradinglore/calculators",
+  "version": "0.1.0",
+  "description": "Position size, risk-reward, stop-loss and pip value calculators. Pure TypeScript, zero dependencies.",
+  "license": "MIT",
+  "author": "TradingLore",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["trading","position-size","risk-reward","pip-value","stop-loss","forex","calculator"],
+  "repository": { "type": "git", "url": "git+https://github.com/tradinglore/tradinglore.git", "directory": "oss/calculators" },
+  "homepage": "https://tradinglore.com/open-source",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. oss/calculators/tests",
+    "prepublishOnly": "npm run build"
+  }
+}

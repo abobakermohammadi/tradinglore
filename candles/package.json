@@ -1,0 +1,25 @@
+{
+  "name": "@tradinglore/candles",
+  "version": "0.1.0",
+  "description": "Deterministic, seeded OHLCV candle generator with trend, range and breakout regimes, for practice charts and tests.",
+  "license": "MIT",
+  "author": "TradingLore",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["candlestick","ohlc","ohlcv","generator","seeded","synthetic-data","trading","education"],
+  "repository": { "type": "git", "url": "git+https://github.com/tradinglore/tradinglore.git", "directory": "oss/candles" },
+  "homepage": "https://tradinglore.com/open-source",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. oss/candles/tests",
+    "prepublishOnly": "npm run build"
+  }
+}
