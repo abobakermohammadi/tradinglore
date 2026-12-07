@@ -1,0 +1,25 @@
+{
+  "name": "@tradinglore/chart-annotations",
+  "version": "0.1.0",
+  "description": "Pure geometry for chart overlays: risk-reward box, support/resistance zone and stop-loss/take-profit bracket. Adapter-free, zero dependencies.",
+  "license": "MIT",
+  "author": "TradingLore contributors",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["chart","annotations","lightweight-charts","risk-reward","support-resistance","education"],
+  "repository": { "type": "git", "url": "git+https://github.com/abobakermohammadi/tradinglore.git", "directory": "oss/chart-annotations" },
+  "homepage": "https://tradinglore.com/open-source",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. oss/chart-annotations/tests",
+    "prepublishOnly": "npm run build"
+  }
+}

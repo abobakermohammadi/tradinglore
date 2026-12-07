@@ -1,0 +1,25 @@
+{
+  "name": "@tradinglore/session-clocks",
+  "version": "0.1.0",
+  "description": "Forex market session maths (Sydney, Tokyo, London, New York) with daylight saving handled through Intl. Zero dependencies.",
+  "license": "MIT",
+  "author": "TradingLore contributors",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["forex","sessions","market-hours","timezone","trading","education"],
+  "repository": { "type": "git", "url": "git+https://github.com/abobakermohammadi/tradinglore.git", "directory": "oss/session-clocks" },
+  "homepage": "https://tradinglore.com/open-source",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. oss/session-clocks/tests",
+    "prepublishOnly": "npm run build"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@tradinglore/risk-of-ruin",
+  "version": "0.1.0",
+  "description": "Monte Carlo risk-of-ruin simulator: fixed-fraction equity paths, ruin probability, drawdown percentiles. Seeded and deterministic. Zero dependencies.",
+  "license": "MIT",
+  "author": "TradingLore contributors",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["trading","risk-of-ruin","monte-carlo","drawdown","position-sizing","education"],
+  "repository": { "type": "git", "url": "git+https://github.com/abobakermohammadi/tradinglore.git", "directory": "oss/risk-of-ruin" },
+  "homepage": "https://tradinglore.com/open-source",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. oss/risk-of-ruin/tests",
+    "prepublishOnly": "npm run build"
+  }
+}
